@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MathPython - Մաթեմատիկական խնդիրների լուծում Python-ով</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #4a6fa5;
+            --secondary: #166088;
+            --accent: #20c997;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --danger: #dc3545;
+            --success: #28a745;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* Fixed Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            padding: 0 5%;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+
+        .cta-button {
+            background-color: var(--accent);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+
+        .cta-button:hover {
+            background-color: #43d5e3;
+        }
+
+        /* Hero Section */
+        .hero {
+            /* background: linear-gradient(135deg, var(--primary), var(--secondary)); */
+            background: #5a8acc;
+            background: radial-gradient(circle, rgba(90, 138, 204, 1) 73%, rgba(90, 138, 204, 1) 79%, rgba(23, 227, 210, 1) 100%);
+            color: white;
+            padding: 150px 5% 100px;
+            text-align: center;
+            margin-top: 70px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #43d5e3;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background-color: white;
+            color: var(--primary);
+        }
+
+        /* Problems Section */
+        .problems-section {
+            padding: 80px 5%;
+            background-color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .problem-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        @media (max-width: 992px) {
+            .problem-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .problem-statement {
+            background-color: var(--light);
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .problem-statement h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .problem-statement h3 .problem-number {
+            background-color: var(--primary);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-size: 0.9rem;
+        }
+
+        .problem-statement p {
+            margin-bottom: 20px;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .problem-solution {
+            background-color: #2d3748;
+            border-radius: 8px;
+            padding: 30px;
+            color: white;
+        }
+
+        .solution-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .solution-header h3 {
+            color: var(--accent);
+            font-size: 1.5rem;
+        }
+
+        .solution-tabs {
+            display: flex;
+            gap: 10px;
+        }
+
+        .tab-btn {
+            background-color: #4a5568;
+            color: #e2e8f0;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .tab-btn.active {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .code-snippet {
+            background-color: #1a202c;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            margin: 15px 0;
+            line-height: 1.5;
+        }
+
+        .code-output {
+            background-color: #1a202c;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 15px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .code-output h4 {
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .similar-problems {
+            background-color: var(--light);
+            border-radius: 8px;
+            padding: 25px;
+            margin-top: 30px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .similar-problems h4 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .similar-problems h4 .icon {
+            margin-right: 10px;
+        }
+
+        .similar-problems ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .similar-problems li {
+            padding: 10px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .similar-problems li:last-child {
+            border-bottom: none;
+        }
+
+        .similar-problems a {
+            color: var(--secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .similar-problems a:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 80px 5%;
+            background-color: #f0f4f8;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        .about-image {
+            text-align: center;
+        }
+
+        .about-image img {
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Python Info Section */
+        .python-section {
+            padding: 80px 5%;
+            background-color: white;
+        }
+
+        .python-benefits {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .benefit-card {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 8px;
+            background-color: var(--light);
+            transition: all 0.3s;
+        }
+
+        .benefit-card:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .benefit-card:hover h3,
+        .benefit-card:hover p {
+            color: white;
+        }
+
+        .benefit-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--accent);
+        }
+
+        .benefit-card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .benefit-card p {
+            color: #666;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 80px 5%;
+            background-color: #f0f4f8;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-info h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .contact-details {
+            margin-top: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .contact-icon {
+            background-color: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .contact-form {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Register Section */
+        .register-section {
+            padding: 80px 5%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-align: center;
+        }
+
+        .register-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .register-section p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 5% 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #444;
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--accent);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #444;
+            color: #bbb;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                padding: 15px 0;
+            }
+
+            nav ul {
+                margin-top: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav ul li {
+                margin: 5px 10px;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .about-content,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fixed Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">Math<span>Python</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Գլխավոր</a></li>
+                    <li><a href="#problems">Խնդիրներ</a></li>
+                    <li><a href="#about">Մեր մասին</a></li>
+                    <li><a href="#python">Python</a></li>
+                    <li><a href="#contact">Կապ</a></li>
+                    <li><a href="#register" class=" btn cta-button">Գրանցում</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>Լուծեք մաթեմատիկական խնդիրներ Python-ով</h1>
+        <p>Միջին դպրոցի աշակերտների համար նախատեսված ինտերակտիվ հարթակ՝ մաթեմատիկական հասկացություններ սովորելու և խնդիրներ լուծելու համար Python ծրագրավորման լեզվի միջոցով:</p>
+        <div class="hero-buttons">
+            <a href="#problems" class="btn btn-primary">Դիտել խնդիրները</a>
+            <a href="#register" class="btn btn-secondary">Սկսել հիմա</a>
+        </div>
+    </section>
+
+    <!-- Problems Section -->
+    <section class="problems-section" id="problems">
+        <div class="section-title">
+            <h2>Մաթեմատիկական խնդիրներ</h2>
+            <p>Դիտեք տարբեր մաթեմատիկական խնդիրներ և սովորեք, թե ինչպես լուծել դրանք Python-ի միջոցով</p>
+        </div>
+
+        <!-- Problem 1 -->
+        <div class="problem-container">
+            <div class="problem-statement">
+                <h3><span class="problem-number">1</span> Երկրաչափական պրոգրեսիա</h3>
+                <p>Գտե՛ք երկրաչափական պրոգրեսիայի առաջին 10 անդամների գումարը, եթե հայտնի է, որ առաջին անդամը 3 է, իսկ հայտարարը 2 է:</p>
+                <p><strong>Բանաձև՝</strong> S = a₁ * (1 - rⁿ) / (1 - r), որտեղ a₁-ը առաջին անդամն է, r-ը՝ հայտարարը, n-ը՝ անդամների քանակը:</p>
+            </div>
+            <div class="problem-solution">
+                <div class="solution-header">
+                    <h3>Լուծում Python-ով</h3>
+                    <div class="solution-tabs">
+                        <button class="btn tab-btn active" data-tab="code1">Ծրագիր</button>
+                        <button class="btn tab-btn" data-tab="explanation1">Բացատրություն</button>
+                    </div>
+                </div>
+                <div class="tab-content active" id="code1">
+                    <div class="code-snippet">
+# Երկրաչափական պրոգրեսիայի գումար<br>
+a1 = 3  # առաջին անդամ<br>
+r = 2   # հայտարար<br>
+n = 10  # անդամների քանակ<br>
+<br>
+# Հաշվում ենք գումարը<br>
+if r == 1:<br>
+    S = a1 * n<br>
+else:<br>
+    S = a1 * (1 - r**n) / (1 - r)<br>
+<br>
+print(f"Երկրաչափական պրոգրեսիայի առաջին {n} անդամների գումարը՝ {S}")<br>
+print(f"Անդամները՝ {[a1 * r**i for i in range(n)]}")
+                    </div>
+                    <div class="code-output">
+                        <h4>Արդյունք՝</h4>
+                        <p>Երկրաչափական պրոգրեսիայի առաջին 10 անդամների գումարը՝ 3069.0</p>
+                        <p>Անդամները՝ [3, 6, 12, 24, 48, 96, 192, 384, 768, 1536]</p>
+                    </div>
+                </div>
+                <div class="tab-content" id="explanation1">
+                    <p>Այս ծրագիրը հաշվում է երկրաչափական պրոգրեսիայի առաջին n անդամների գումարը։</p>
+                    <p>Օգտագործվում է երկրաչափական պրոգրեսիայի գումարի բանաձևը՝ S = a₁ * (1 - rⁿ) / (1 - r):</p>
+                    <p>Ծրագիրը նաև ցուցադրում է պրոգրեսիայի բոլոր անդամները՝ օգտագործելով list comprehension:</p>
+                </div>
+                <div class="similar-problems">
+                    <h4><span class="icon">📚</span> Նմանատիպ խնդիրներ</h4>
+                    <ul>
+                        <li><a href="#">Գտնել երկրաչափական պրոգրեսիայի n-րդ անդամը</a></li>
+                        <li><a href="#">Հաշվել երկրաչափական պրոգրեսիայի անսահման գումարը</a></li>
+                        <li><a href="#">Գտնել երկրաչափական պրոգրեսիայի հայտարարը</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Problem 2 -->
+        <div class="problem-container">
+            <div class="problem-statement">
+                <h3><span class="problem-number">2</span> Քառակուսային հավասարում</h3>
+                <p>Լուծե՛ք քառակուսային հավասարումը՝ x² - 5x + 6 = 0:</p>
+                <p><strong>Բանաձև՝</strong> x = [-b ± √(b² - 4ac)] / 2a</p>
+            </div>
+            <div class="problem-solution">
+                <div class="solution-header">
+                    <h3>Լուծում Python-ով</h3>
+                    <div class="solution-tabs">
+                        <button class="btn tab-btn active" data-tab="code2">Ծրագիր</button>
+                        <button class="btn tab-btn" data-tab="explanation2">Բացատրություն</button>
+                    </div>
+                </div>
+                <div class="tab-content active" id="code2">
+                    <div class="code-snippet">
+# Քառակուսային հավասարման լուծում<br>
+import math<br>
+<br>
+a = 1<br>
+b = -5<br>
+c = 6<br>
+<br>
+# Հաշվում ենք դիսկրիմինանտը<br>
+D = b**2 - 4*a*c<br>
+<br>
+# Ստուգում ենք դիսկրիմինանտի արժեքը<br>
+if D > 0:<br>
+    x1 = (-b + math.sqrt(D)) / (2*a)<br>
+    x2 = (-b - math.sqrt(D)) / (2*a)<br>
+    print(f"Հավասարումն ունի երկու լուծում՝ x1 = {x1}, x2 = {x2}")<br>
+elif D == 0:<br>
+    x = -b / (2*a)<br>
+    print(f"Հավասարումն ունի մեկ լուծում՝ x = {x}")<br>
+else:<br>
+    print("Հավասարումը իրական լուծումներ չունի")
+                    </div>
+                    <div class="code-output">
+                        <h4>Արդյունք՝</h4>
+                        <p>Հավասարումն ունի երկու լուծում՝ x1 = 3.0, x2 = 2.0</p>
+                    </div>
+                </div>
+                <div class="tab-content" id="explanation2">
+                    <p>Այս ծրագիրը լուծում է քառակուսային հավասարումներ՝ օգտագործելով դիսկրիմինանտի մեթոդը:</p>
+                    <p>Ծրագիրը հաշվում է դիսկրիմինանտը (D = b² - 4ac) և ըստ դրա արժեքի որոշում լուծումների քանակն ու արժեքները:</p>
+                    <p>Եթե D > 0, հավասարումն ունի երկու իրական լուծում, եթե D = 0՝ մեկ լուծում, իսկ եթե D < 0՝ իրական լուծումներ չունի:</p>
+                </div>
+                <div class="similar-problems">
+                    <h4><span class="icon">📚</span> Նմանատիպ խնդիրներ</h4>
+                    <ul>
+                        <li><a href="#">Լուծել քառակուսային հավասարում բարդ արմատներով</a></li>
+                        <li><a href="#">Գտնել քառակուսային հավասարման գործակիցները</a></li>
+                        <li><a href="#">Հաշվել Վիետի թեորեմի միջոցով</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Problem 3 -->
+        <div class="problem-container">
+            <div class="problem-statement">
+                <h3><span class="problem-number">3</span> Պյութագորասի թեորեմ</h3>
+                <p>Ուղղանկյուն եռանկյան էջերը հավասար են 6 և 8: Գտե՛ք ներքնաձիգի երկարությունը:</p>
+                <p><strong>Բանաձև՝</strong> c² = a² + b², որտեղ a-ն և b-ն էջերն են, c-ն՝ ներքնաձիգը:</p>
+            </div>
+            <div class="problem-solution">
+                <div class="solution-header">
+                    <h3>Լուծում Python-ով</h3>
+                    <div class="solution-tabs">
+                        <button class="tab-btn active" data-tab="code3">Ծրագիր</button>
+                        <button class="tab-btn" data-tab="explanation3">Բացատրություն</button>
+                    </div>
+                </div>
+                <div class="tab-content active" id="code3">
+                    <div class="code-snippet">
+# Պյութագորասի թեորեմ<br>
+import math<br>
+<br>
+a = 6  # առաջին էջ<br>
+b = 8  # երկրորդ էջ<br>
+<br>
+# Հաշվում ենք ներքնաձիգը<br>
+c = math.sqrt(a**2 + b**2)<br>
+<br>
+print(f"Ուղղանկյուն եռանկյան էջերն են՝ {a} և {b}")<br>
+print(f"Ներքնաձիգի երկարությունը՝ {c:.2f}")<br>
+<br>
+# Ստուգում ենք Պյութագորասի եռյակ է արդյոք<br>
+if a**2 + b**2 == c**2:<br>
+    print("Եռանկյունը Պյութագորասի եռյակ է")<br>
+else:<br>
+    print("Եռանկյունը Պյութագորասի եռյակ չէ")
+                    </div>
+                    <div class="code-output">
+                        <h4>Արդյունք՝</h4>
+                        <p>Ուղղանկյուն եռանկյան էջերն են՝ 6 և 8</p>
+                        <p>Ներքնաձիգի երկարությունը՝ 10.00</p>
+                        <p>Եռանկյունը Պյութագորասի եռյակ է</p>
+                    </div>
+                </div>
+                <div class="tab-content" id="explanation3">
+                    <p>Այս ծրագիրը կիրառում է Պյութագորասի թեորեմը՝ ուղղանկյուն եռանկյան ներքնաձիգը հաշվելու համար:</p>
+                    <p>Ծրագիրը նաև ստուգում է, արդյոք տրված կողմերը կազմում են Պյութագորասի եռյակ, այսինքն՝ բավարարում են a² + b² = c² հավասարությանը:</p>
+                    <p>Օգտագործվում է math.sqrt() ֆունկցիան քառակուսի արմատ հաշվելու համար:</p>
+                </div>
+                <div class="similar-problems">
+                    <h4><span class="icon">📚</span> Նմանատիպ խնդիրներ</h4>
+                    <ul>
+                        <li><a href="#">Գտնել ուղղանկյուն եռանկյան էջը</a></li>
+                        <li><a href="#">Ստուգել Պյութագորասի եռյակը</a></li>
+                        <li><a href="#">Հաշվել եռանկյան մակերեսը</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="about-content">
+            <div class="about-text">
+                <h2>MathPython-ի մասին</h2>
+                <p>MathPython-ը կրթական հարթակ է, որը նախատեսված է միջին դպրոցի աշակերտներին օգնելու զարգացնել իրենց մաթեմատիկական մտածողությունը Python ծրագրավորման միջոցով:</p>
+                <p>Մեր առաքելությունն է մաթեմատիկան դարձնել ավելի հետաքրքիր և հասանելի՝ ցույց տալով աշակերտներին, թե ինչպես կարելի է օգտագործել ծրագրավորումը իրական մաթեմատիկական խնդիրներ լուծելու համար:</p>
+                <p>Մենք հավատում ենք, որ մաթեմատիկայի կրթությունը ծրագրավորման հմտությունների հետ համատեղելը պատրաստում է աշակերտներին թվային աշխարհի համար՝ միաժամանակ ամրապնդելով նրանց խնդիրների լուծման կարողությունները:</p>
+                <a href="#register" class="btn btn-primary">Միանալ մեր համայնքին</a>
+            </div>
+            <div class="about-image">
+                <img src="https://via.placeholder.com/500x350/4a6fa5/ffffff?text=Math+Python" alt="Աշակերտներ, ովքեր սովորում են մաթեմատիկա Python-ով">
+            </div>
+        </div>
+    </section>
+
+    <!-- Python Info Section -->
+    <section class="python-section" id="python">
+        <div class="section-title">
+            <h2>Ինչու՞ Python մաթեմատիկայի համար</h2>
+            <p>Python-ը հիանալի ծրագրավորման լեզու է մաթեմատիկա սովորելու համար</p>
+        </div>
+        <div class="python-benefits">
+            <div class="benefit-card">
+                <div class="benefit-icon">🧮</div>
+                <h3>Հեշտ է սովորել</h3>
+                <p>Python-ն ունի պարզ շարահյուսություն, որը հիանալի է սկսնակների, հատկապես միջին դպրոցի աշակերտների համար:</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">🔢</div>
+                <h3>Մաթեմատիկական գրադարաններ</h3>
+                <p>Օգտագործեք հզոր գրադարաններ, ինչպիսիք են NumPy-ն և SymPy-ն՝ բարդ մաթեմատիկական գործողությունների համար:</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">📊</div>
+                <h3>Վիզուալիզացիա</h3>
+                <p>Ստեղծեք գրաֆիկներ և դիագրամներ՝ մաթեմատիկական հասկացությունները վիզուալիզացնելու համար Matplotlib-ի միջոցով:</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">💡</div>
+                <h3>Խնդիրների լուծում</h3>
+                <p>Զարգացրեք հաշվողական մտածողության հմտություններ՝ մաթեմատիկական խնդիրներ լուծելիս:</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="section-title">
+            <h2>Կապ մեզ հետ</h2>
+            <p>Հարցեր ունե՞ք: Կապվեք մեր թիմի հետ</p>
+        </div>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Կապնվել մեզ հետ</h3>
+                <p>Մենք այստեղ ենք՝ օգնելու աշակերտներին, ուսուցիչներին և ծնողներին մեր հարթակի հետ կապված ցանկացած հարցում:</p>
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <div>support@mathpython.com</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div>+374 (10) 123-456</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>Երևան, Հայաստան</div>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-form">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Ձեր անունը</label>
+                        <input type="text" id="name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Էլեկտրոնային հասցե</label>
+                        <input type="email" id="email" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Թեմա</label>
+                        <input type="text" id="subject" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Հաղորդագրություն</label>
+                        <textarea id="message" class="form-control" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Ուղարկել հաղորդագրություն</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Register Section -->
+    <section class="register-section" id="register">
+        <h2>Պատրա՞ստ եք սկսել Ձեր MathPython ճանապարհորդությունը</h2>
+        <p>Միացեք հազարավոր աշակերտներին, որոնք արդեն բարելավում են իրենց մաթեմատիկական հմտությունները Python ծրագրավորման միջոցով:</p>
+        <a href="#" class="btn btn-secondary">Ստեղծել անվճար հաշիվ</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>MathPython</h3>
+                <p>Ուժեղացնելով աշակերտներին՝ լուծել մաթեմատիկական խնդիրներ Python ծրագրավորման միջոցով:</p>
+                <div class="social-links">
+                    <a href="#">FB</a>
+                    <a href="#">TW</a>
+                    <a href="#">IG</a>
+                    <a href="#">YT</a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Արագ հղումներ</h3>
+                <ul>
+                    <li><a href="#home">Գլխավոր</a></li>
+                    <li><a href="#problems">Մաթեմատիկական խնդիրներ</a></li>
+                    <li><a href="#about">Մեր մասին</a></li>
+                    <li><a href="#python">Ինչու Python</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Ռեսուրսներ</h3>
+                <ul>
+                    <li><a href="#">Python դասընթացներ</a></li>
+                    <li><a href="#">Մաթեմատիկական աշխատանքային թերթեր</a></li>
+                    <li><a href="#">Տեսադասեր</a></li>
+                    <li><a href="#">Ուսուցչի ռեսուրսներ</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Աջակցություն</h3>
+                <ul>
+                    <li><a href="#contact">Կապնվել մեզ հետ</a></li>
+                    <li><a href="#">ՀՏՀ</a></li>
+                    <li><a href="#">Գաղտնիության քաղաքականություն</a></li>
+                    <li><a href="#">Ծառայության պայմաններ</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 MathPython. Բոլոր իրավունքները պաշտպանված են:</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Form submission handler
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Շնորհակալություն Ձեր հաղորդագրության համար! Մենք կկապնվենք Ձեզ հետ շուտով:');
+            this.reset();
+        });
+
+        // Header background change on scroll
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if(window.scrollY > 100) {
+                header.style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
+            } else {
+                header.style.backgroundColor = 'white';
+            }
+        });
+
+        // Tab functionality for problem solutions
+        document.querySelectorAll('.tab-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const tabId = this.getAttribute('data-tab');
+                const parentContainer = this.closest('.problem-solution');
+                
+                // Remove active class from all tabs in this container
+                parentContainer.querySelectorAll('.tab-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                // Remove active class from all tab contents in this container
+                parentContainer.querySelectorAll('.tab-content').forEach(content => {
+                    content.classList.remove('active');
+                });
+                
+                // Add active class to clicked tab and corresponding content
+                this.classList.add('active');
+                parentContainer.querySelector(`#${tabId}`).classList.add('active');
+            });
+        });
+
+        // Add interactive elements for similar problems
+        document.querySelectorAll('.similar-problems a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('Այս հատվածը դեռ մշակման փուլում է: Նմանատիպ խնդիրները շուտով կավելացվեն:');
+            });
+        });
+    </script>
+</body>
+</html>
